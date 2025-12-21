@@ -19,8 +19,27 @@ const Join = () => {
       <div className="JoinContainer">
         <img src={logo} alt="logo" />
         <h1>VC App <br /> <span style={{ fontSize: "16px", fontWeight: "normal" }}>Video and Chat App</span></h1>
-        <input type="text" onChange={(e) => setName(e.target.value)} placeholder='Enter your name' className="joinInput" />
-        <input type="text" onChange={(e) => setRoom(e.target.value)} placeholder='Enter Room Name' className="joinInput" />
+        <div className="input-group">
+          <input
+            type="text"
+            id="joinInput"
+            placeholder=" "
+            className="joinInput"
+            onChange={(e) => setName(e.target.value)}
+          />
+          <label htmlFor="joinInput" className="input-label">Enter your name</label>
+        </div>
+
+        <div className="input-group">
+          <input
+            type="text"
+            id="roomInput"
+            placeholder=" "
+            className="joinInput"
+            onChange={(e) => setRoom(e.target.value)}
+          />
+          <label htmlFor="roomInput" className="input-label">Enter Room Name</label>
+        </div>
 
         <Link onClick={e => (!name || !room) ? e.preventDefault() : null} to={`/chat?name=${name}&room=${room}`}>
           <button className='joinbtn'>Join Room</button>

@@ -1,95 +1,116 @@
 .JoinPage {
-  background-color: #1f2833;
+  background-color: #1a1a1a;
   width: 100vw;
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  font-family: 'Poppins', sans-serif;
 }
 
 .JoinContainer {
-  width: 50%;
+  width: 400px;
+  background: #242424;
+  padding: 40px;
+  border-radius: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.JoinContainer > img {
-  width: 10vmax;
+.JoinContainer>img {
+  width: 80px;
+  margin-bottom: 20px;
 }
 
-.JoinContainer > h1 {
-  color: #66fcf1; /* Soft teal blue */
-  font-size: 2.5vmax;
-  width: 25vmax;
-  border-bottom: 0.2vmax solid #66fcf1;
+.JoinContainer>h1 {
+  color: #fff;
+  font-size: 24px;
+  border-bottom: 2px solid #5b4db8;
+  margin-bottom: 40px;
   text-align: center;
-  padding: 1vmax;
-  font-family: "Roboto";
-  box-sizing: border-box;
+  padding-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-#joinInput {
-  width: 25vmax;
-  padding: 1.5vmax;
-  border: none;
+/* Floating Label Inputs */
+.input-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.joinInput {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #333;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #fff;
   outline: none;
-  font-size: 1.2vmax;
-  margin: 2vmax;
-  box-sizing: border-box;
-  background-color: #c5c6c7; /* Muted grey background */
-  color: #0b0c10; /* Dark text */
+  transition: 0.3s;
 }
 
+.input-label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 16px;
+  pointer-events: none;
+  transition: 0.3s ease all;
+  background-color: #242424;
+  /* Match container bg to hide line if needed */
+  padding: 0 5px;
+}
+
+/* Focus and Filled States */
+.joinInput:focus,
+.joinInput:not(:placeholder-shown) {
+  border-color: #5b4db8;
+}
+
+.joinInput:focus+.input-label,
+.joinInput:not(:placeholder-shown)+.input-label {
+  top: 0;
+  font-size: 12px;
+  color: #5b4db8;
+  font-weight: 500;
+}
+
+/* Button */
 .joinbtn {
-  width: 25vmax;
-  padding: 1.5vmax;
+  width: 100%;
+  padding: 15px;
   border: none;
-  color: #0b0c10; /* Dark text */
-  font-family: "Roboto";
-  outline: none;
-  font-size: 1.2vmax;
-  background-color: #45a29e; /* Muted cyan */
-  box-sizing: border-box;
-  transition: all 0.3s;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #5b4db8, #7367f0);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 5px 15px rgba(91, 77, 184, 0.4);
+  margin-top: 10px;
 }
 
 .joinbtn:hover {
-  background-color: #1f6372; /* Slightly darker cyan for hover */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 77, 184, 0.6);
 }
 
-
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .JoinContainer {
-    width: 75%;
-  }
-
-  .JoinContainer > h1 {
-    font-size: 1.8rem;
-  }
-
-  #joinInput,
-  .joinbtn {
-    font-size: 1rem;
-    padding: 0.8rem;
-  }
+.joinbtn:active {
+  transform: translateY(0);
 }
 
+/* Response */
 @media (max-width: 480px) {
   .JoinContainer {
     width: 90%;
-  }
-
-  .JoinContainer > h1 {
-    font-size: 1.6rem;
-  }
-
-  #joinInput,
-  .joinbtn {
-    font-size: 0.9rem;
-    padding: 0.7rem;
+    padding: 30px 20px;
   }
 }
