@@ -9,8 +9,10 @@ import VideoRoom from "./VideoRoom";
 
 let socket;
 
-// const ENDPOINT = "http://localhost:4500/";
-const ENDPOINT = "https://chatting-app-n24z.onrender.com/";
+// Automatically switch between localhost and production
+const ENDPOINT = window.location.hostname === "localhost"
+  ? "http://localhost:4500/"
+  : "https://chatting-app-n24z.onrender.com/";
 
 const Chat = () => {
   const [id, setid] = useState("");
@@ -56,7 +58,8 @@ const Chat = () => {
     setName(uName);
     setRoom(uRoom);
 
-    socket = socketIo(ENDPOINT, { transports: ["websocket"] });
+    // Removed { transports: ["websocket"] } to allow polling fallback which fixes many connection issues
+    socket = socketIo(ENDPOINT);
 
     socket.on("connect", () => {
       setid(socket.id);
