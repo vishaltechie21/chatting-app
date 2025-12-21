@@ -1,176 +1,297 @@
 .chatPage {
-    background: linear-gradient(135deg, #2E3440, #4C566A);
+    background-color: #D1D7DB;
+    /* WhatsApp Web background gray */
     width: 100vw;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0;
-    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .chatContainer {
-    background: rgba(236, 239, 244, 0.8);
-    backdrop-filter: blur(10px);
-    height: 70%;
-    width: 50%;
-    border-radius: 20px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    background-color: #fff;
+    width: 95%;
+    height: 95%;
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    overflow: hidden;
+    border-radius: 12px;
+    /* Enhanced UI */
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 30%;
+    background-color: #fff;
+    border-right: 1px solid #e0e0e0;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+}
+
+.sidebarHeader {
+    background-color: #f0f2f5;
+    padding: 10px 16px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #d1d7db;
+}
+
+.avatar img {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.sidebarSearch {
+    background-color: #f6f6f6;
+    padding: 10px;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.sidebarSearch input {
+    width: 100%;
+    padding: 7px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+.userList,
+.roomList {
+    flex: 1;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.roomList h3,
+.userList h3 {
+    margin: 10px 15px;
+    font-size: 14px;
+    color: #54656f;
+    text-transform: uppercase;
+}
+
+.userItem {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.userItem:hover {
+    background-color: #f5f6f6;
+}
+
+.userAvatar {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.userItemName {
+    font-size: 16px;
+    color: #111b21;
+}
+
+
+/* MAIN CHAT AREA */
+.mainChat {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    background-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
+    /* WhatsApp Doodle BG */
+    background-color: #efe7dd;
+    position: relative;
 }
 
 .header {
-    background: rgba(94, 129, 172, 0.8);
-    backdrop-filter: blur(10px);
-    height: 15%;
+    background-color: #f0f2f5;
+    height: 60px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2rem;
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.header h2 {
-    font-size: 2rem;
-    color: #ECEFF4;
+.headerInfo {
+    display: flex;
+    align-items: center;
+}
+
+.roomAvatar {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.headerText h2 {
     margin: 0;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    letter-spacing: 1px;
+    font-size: 16px;
+    color: #111b21;
 }
 
-.header img {
-    width: 1.5rem;
+.headerText p {
+    margin: 0;
+    font-size: 13px;
+    color: #667781;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.videoCallBtn {
+    background: none;
+    border: none;
+    font-size: 24px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    mix-blend-mode: multiply;
+    transition: transform 0.2s;
+    padding: 5px;
+    border-radius: 50%;
 }
 
-.header img:hover {
-    transform: rotate(360deg);
-    transition: transform 0.3s ease;
+.videoCallBtn:hover {
+    background-color: #e9edef;
+    transform: scale(1.1);
 }
 
 .chatBox {
-    flex-grow: 1;
-    padding: 1rem;
-    box-sizing: border-box;
+    flex: 1;
+    padding: 20px 5%;
     overflow-y: auto;
-    background: linear-gradient(135deg, #D8DEE9, #E5E9F0);
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* Hide scrollbar for Chrome, Safari and Opera */
+.chatBox::-webkit-scrollbar,
+.userList::-webkit-scrollbar,
+.roomList::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.chatBox,
+.userList,
+.roomList {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.messageContainer {
+    display: flex;
+    padding: 0 5%;
+    margin-top: 3px;
+    width: 100%;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+.left {
+    justify-content: flex-start;
+}
+
+.messageBubble {
+    padding: 6px 7px 8px 9px;
+    border-radius: 7.5px;
+    max-width: 60%;
+    position: relative;
+    font-size: 14.2px;
+    line-height: 19px;
+    color: #111b21;
+    box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+}
+
+.right .messageBubble {
+    background-color: #d9fdd3;
+    /* WhatsApp Green */
+    border-top-right-radius: 0;
+}
+
+.left .messageBubble {
+    background-color: #fff;
+    border-top-left-radius: 0;
+}
+
+.messageUser {
+    font-size: 12px;
+    color: #e542a3;
+    /* Random color for user name in group */
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.messageTime {
+    font-size: 11px;
+    color: #667781;
+    text-align: right;
+    margin-top: 4px;
+    float: right;
+    margin-left: 10px;
+}
+
+
+/* INPUT BOX */
 .inputBox {
-    height: 12%;
+    height: 62px;
+    background-color: #f0f2f5;
+    padding: 5px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 1rem;
-    background: rgba(236, 239, 244, 0.8);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-#chatInput {
-    width: 80%;
-    padding: 0.9rem 1.2rem;
-    font-size: 1rem;
+.inputBox input {
+    flex: 1;
     border: none;
-    border-radius: 25px;
     outline: none;
-    font-family: 'Poppins', sans-serif;
-    background-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s ease;
-}
-
-#chatInput:focus {
-    background-color: rgba(255, 255, 255, 1);
+    padding: 9px 12px 11px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    font-size: 15px;
+    height: 20px;
+    background-color: #fff;
 }
 
 .sendBtn {
-    width: 55px;
-    height: 55px;
-    background: linear-gradient(135deg, #5E81AC, #4C6793);
+    background: none;
     border: none;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     cursor: pointer;
-    transition: all 0.3s ease;
 }
 
 .sendBtn img {
-    width: 22px;
-    filter: brightness(100%) invert(100%);
+    width: 25px;
     transition: all 0.3s;
 }
 
-.sendBtn:hover {
-    background: linear-gradient(135deg, #81A1C1, #5E81AC);
-}
-
 .sendBtn:hover img {
-    transform: translateX(7px);
+    transform: scale(1.1);
 }
 
-/* Responsive Design for Tablets */
+/* Responsiveness */
 @media (max-width: 768px) {
-    .chatContainer {
-        width: 85%;
-        height: 70%;
+    .sidebar {
+        display: none;
+        /* Hide sidebar on small screens for now or make it collapsible */
     }
 
-    #chatInput {
-        font-size: 0.9rem;
-        padding: 0.8rem 1rem;
-    }
-
-    .sendBtn {
-        width: 50px;
-        height: 50px;
-    }
-}
-
-/* Responsive Design for Mobile Devices */
-@media (max-width: 480px) {
-    .chatContainer {
-        width: 95%;
-        height: 65%;
-    }
-
-    .header h2 {
-        font-size: 1.5rem;
-    }
-
-    .chatBox {
-        padding: 0.8rem;
-    
-    }
-
-    #chatInput {
-        font-size: 0.8rem;
-        padding: 0.7rem 0.9rem;
-        
-    }
-
-    .sendBtn {
-        width: 45px;
-        height: 45px;
-    }
-
-    .sendBtn img {
-        width: 20px;
-    }
-
-    .header img {
-        width: 1.2rem;
+    .mainChat {
+        width: 100%;
     }
 }

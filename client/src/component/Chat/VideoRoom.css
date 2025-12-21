@@ -1,0 +1,105 @@
+.videoRoomOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.videoGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.videoCard {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid #333;
+}
+
+.videoCard video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    /* Mirror effect */
+}
+
+/* When camera is disabled, show black local video */
+.videoCard video.camera-off {
+    display: none;
+}
+
+.userNameLabel {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.videoControls {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 50px;
+}
+
+.controlBtn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.controlBtn:hover {
+    background-color: #555;
+}
+
+.controlBtn.active {
+    background-color: #e54242;
+    /* Red for muted/off state */
+}
+
+.leaveBtn {
+    background-color: #ff3b30;
+}
+
+.leaveBtn:hover {
+    background-color: #d63229;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .videoCard {
+        width: 100%;
+        height: 250px;
+    }
+}
