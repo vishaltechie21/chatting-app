@@ -117,6 +117,39 @@ io.on("connection", (socket) => {
         socket.to(room).emit("user_left_video", { id: socket.id });
     });
 
+    // --- Room Management & Approval ---
+    socket.on("get_rooms", () => {
+        // Return list of rooms with user counts
+        const roomList = [];
+        const rooms = io.sockets.adapter.rooms;
+
+        rooms.forEach((vals, key) => {
+            // Filter out default socket ID rooms
+            if (!users[key]) {
+                roomList.push({ name: key, count: vals.size });
+            }
+        });
+        socket.emit("rooms_list", roomList);
+    });
+
+    socket.on("request_join", ({ room, user }) => {
+        // Check if room exists
+        const roomSize = io.sockets.adapter.rooms.get(room)?.size || 0;
+
+        if (roomSize === 0) {
+            // Room doesn't exist, auto-approve (create new room)
+            socket.emit("join_approved", { room });
+        } else {
+            // Room exists, ask the first person (semantically the admin or random)
+            // For simplicity, we broadcast to the room, anyone can approve
+            socket.to(room).emit("join_request", { user, socketId: socket.id, room });
+        }
+    });
+
+    socket.on("approve_join", ({ socketId, room }) => {
+        io.to(socketId).emit("join_approved", { room });
+    });
+
     socket.on('disconnect', () => {
         const user = users[socket.id];
         if (user) {

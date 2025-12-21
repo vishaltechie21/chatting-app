@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './VideoRoom.css';
-import closeIcon from "../../Images/close.png"; // Reusing existing asset
+import { MdCallEnd, MdVideocam, MdVideocamOff, MdMic, MdMicOff } from "react-icons/md"; // Google Material Icons via react-icons
 
 const VideoRoom = ({ socket, room, name, onLeave }) => {
     const [peers, setPeers] = useState([]); // Array of { id, stream }
@@ -192,13 +192,13 @@ const VideoRoom = ({ socket, room, name, onLeave }) => {
 
             <div className="videoControls">
                 <button onClick={toggleMute} className={isMuted ? "controlBtn active" : "controlBtn"}>
-                    {isMuted ? "Unmute" : "Mute"}
+                    {isMuted ? <MdMicOff size={24} /> : <MdMic size={24} />}
                 </button>
                 <button onClick={toggleCamera} className={isCameraOff ? "controlBtn active" : "controlBtn"}>
-                    {isCameraOff ? "Video On" : "Video Off"}
+                    {isCameraOff ? <MdVideocamOff size={24} /> : <MdVideocam size={24} />}
                 </button>
                 <button onClick={onLeave} className="controlBtn leaveBtn">
-                    Leave
+                    <MdCallEnd size={24} />
                 </button>
             </div>
         </div>

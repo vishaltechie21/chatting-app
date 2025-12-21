@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import socketIo from "socket.io-client";
 import "./Chat.css";
-import sendLogo from "../../Images/Send.png";
 import Message from "../Message/Message";
 import ReactScrollToBottom from "react-scroll-to-bottom";
-import closeIcon from "../../Images/close.png";
-import videoIcon from "../../Images/video.webp"; // Assuming we will create/use this
+import { MdVideoCall, MdClose, MdSend } from "react-icons/md"; // Google Material Icons
 import { useLocation } from "react-router-dom";
 import VideoRoom from "./VideoRoom";
 
@@ -18,6 +16,9 @@ const Chat = () => {
   const location = useLocation();
   const [messages, setMessages] = useState([]);
   const [users, setUsers] = useState([]);
+  const [availableRooms, setAvailableRooms] = useState([]);
+  const [showSidebar, setShowSidebar] = useState(false); // Mobile toggle
+  const [joinRequest, setJoinRequest] = useState(null); // { user, socketId, room }
   const [currentMessage, setCurrentMessage] = useState("");
   const [inVideoCall, setInVideoCall] = useState(false);
 
@@ -40,16 +41,31 @@ const Chat = () => {
     });
 
     socket.emit("join_room", { name: uName, room: uRoom });
+    socket.emit("get_rooms"); // Fetch initial list
 
     socket.on("room_users", (usersList) => {
       setUsers(usersList);
+    });
+
+    socket.on("rooms_list", (data) => {
+      setAvailableRooms(data);
+    });
+
+    socket.on("join_request", (request) => {
+      // request: { user, socketId, room }
+      setJoinRequest(request);
+    });
+
+    socket.on("join_approved", ({ room: approvedRoom }) => {
+      // Redirect or reload with new room
+      window.location.href = `/chat?name=${name}&room=${approvedRoom}`;
     });
 
     return () => {
       socket.disconnect();
       socket.off();
     };
-  }, [location.search]);
+  }, [location.search, name]); // Added name to dependency array
 
   useEffect(() => {
     socket.on("receive_message", (data) => {
@@ -62,10 +78,37 @@ const Chat = () => {
       setMessages((prev) => [...prev, { ...data, isPrivate: true }]);
     });
 
+    // Refresh room list occasionally or on events
+    const interval = setInterval(() => {
+      if (socket) socket.emit("get_rooms");
+    }, 5000);
+
     return () => {
       socket.off();
+      clearInterval(interval);
     };
   }, []);
+
+  const handleJoinRoom = (targetRoom) => {
+    if (targetRoom === room) return;
+    // Request to join
+    const confirmJoin = window.confirm(`Request to join room "${targetRoom}"?`);
+    if (confirmJoin) {
+      socket.emit("request_join", { room: targetRoom, user: name });
+      alert("Request sent! Waiting for approval...");
+    }
+  };
+
+  const handleApprove = () => {
+    if (joinRequest) {
+      socket.emit("approve_join", { socketId: joinRequest.socketId, room: joinRequest.room });
+      setJoinRequest(null);
+    }
+  };
+
+  const handleDeny = () => {
+    setJoinRequest(null);
+  };
 
   const sendMessage = async () => {
     if (currentMessage !== "") {
@@ -90,13 +133,16 @@ const Chat = () => {
     <div className="chatPage">
       <div className="chatContainer">
 
-        {/* Sidebar */}
-        <div className="sidebar">
+        {/* Sidebar with mobile toggle class */}
+        <div className={`sidebar ${showSidebar ? "show" : ""}`}>
           <div className="sidebarHeader">
             <div className="avatar">
               <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User" />
             </div>
             <div className="userName">{name}</div>
+            <button className="mobileCloseBtn" onClick={() => setShowSidebar(false)}>
+              <MdClose />
+            </button>
           </div>
 
           <div className="sidebarSearch">
@@ -104,7 +150,7 @@ const Chat = () => {
           </div>
 
           <div className="roomList">
-            <h3>Room: {room}</h3>
+            <h3>Current Room: {room}</h3>
           </div>
 
           <div className="userList">
@@ -118,12 +164,32 @@ const Chat = () => {
               </div>
             ))}
           </div>
+
+          <div className="roomList">
+            <h3>Other Rooms</h3>
+            {availableRooms.map((r) => (
+              r.name !== room && (
+                <div className="userItem" key={r.name} onClick={() => handleJoinRoom(r.name)}>
+                  <div className="roomAvatar">
+                    <MdVideoCall size={24} />
+                  </div>
+                  <div className="userInfo">
+                    <span className="userItemName">{r.name} ({r.count})</span>
+                  </div>
+                </div>
+              )
+            ))}
+          </div>
         </div>
 
         {/* Chat Area */}
         <div className="mainChat">
           <div className="header">
             <div className="headerInfo">
+              {/* Hamburger for mobile */}
+              <button className="hamburgerBtn" onClick={() => setShowSidebar(true)}>
+                ☰
+              </button>
               <img src={`https://ui-avatars.com/api/?name=${room}&background=25D366&color=fff`} className="roomAvatar" alt="room" />
               <div className="headerText">
                 <h2>{room}</h2>
@@ -132,11 +198,23 @@ const Chat = () => {
             </div>
             <div className="headerActions">
               <button className="videoCallBtn" onClick={() => setInVideoCall(true)}>
-                📹
+                <MdVideoCall size={28} color="#54656f" />
               </button>
-              <a href="/"> <img src={closeIcon} alt="Close" /> </a>
+              <a href="/"> <MdClose size={24} color="#54656f" /> </a>
             </div>
           </div>
+
+          {/* Join Request Modal */}
+          {joinRequest && (
+            <div className="joinRequestModal">
+              <div>
+                <h4>Join Request</h4>
+                <p>{joinRequest.user} wants to join this room.</p>
+                <button onClick={handleApprove} className="approveBtn">Approve</button>
+                <button onClick={handleDeny} className="denyBtn">Deny</button>
+              </div>
+            </div>
+          )}
 
           {inVideoCall && (
             <VideoRoom
@@ -147,7 +225,7 @@ const Chat = () => {
             />
           )}
 
-          <ReactScrollToBottom className="chatBox">
+          <div className="chatBox">
             {messages.map((item, i) => (
               <div className={`messageContainer ${item.user === name ? "right" : "left"}`} key={i}>
                 <div className="messageBubble">
@@ -157,7 +235,7 @@ const Chat = () => {
                 </div>
               </div>
             ))}
-          </ReactScrollToBottom>
+          </div>
 
           <div className="inputBox">
             <input
@@ -168,7 +246,7 @@ const Chat = () => {
               onChange={(e) => setCurrentMessage(e.target.value)}
             />
             <button onClick={sendMessage} className="sendBtn">
-              <img src={sendLogo} alt="Send" />
+              <MdSend size={24} color="#54656f" />
             </button>
           </div>
         </div>
