@@ -117,6 +117,11 @@ io.on("connection", (socket) => {
         socket.to(room).emit("user_left_video", { id: socket.id });
     });
 
+    // Broadcast call notification
+    socket.on("notify_call", ({ room, user }) => {
+        socket.to(room).emit("incoming_call", { from: user, room });
+    });
+
     // --- Room Management & Approval ---
     socket.on("get_rooms", () => {
         // Return list of rooms with user counts

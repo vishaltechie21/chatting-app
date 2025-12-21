@@ -20,6 +20,7 @@ const Chat = () => {
   const [availableRooms, setAvailableRooms] = useState([]);
   const [showSidebar, setShowSidebar] = useState(false); // Mobile toggle
   const [joinRequest, setJoinRequest] = useState(null); // { user, socketId, room }
+  const [incomingCall, setIncomingCall] = useState(null); // { from, room }
   const [currentMessage, setCurrentMessage] = useState("");
   const [inVideoCall, setInVideoCall] = useState(false);
 
@@ -32,6 +33,20 @@ const Chat = () => {
     const themes = ["purple", "light", "dark"];
     const nextTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
     setTheme(nextTheme);
+  };
+
+  const startVideoCall = () => {
+    setInVideoCall(true);
+    socket.emit("notify_call", { room, user: name });
+  };
+
+  const acceptCall = () => {
+    setInVideoCall(true);
+    setIncomingCall(null);
+  };
+
+  const declineCall = () => {
+    setIncomingCall(null);
   };
 
   useEffect(() => {
@@ -67,6 +82,10 @@ const Chat = () => {
     socket.on("join_approved", ({ room: approvedRoom }) => {
       // Redirect or reload with new room
       window.location.href = `/chat?name=${name}&room=${approvedRoom}`;
+    });
+
+    socket.on("incoming_call", ({ from, room }) => {
+      setIncomingCall({ from, room });
     });
 
     return () => {
@@ -208,7 +227,7 @@ const Chat = () => {
               <button className="videoCallBtn" onClick={toggleTheme} title="Change Theme">
                 <span style={{ fontSize: "20px" }}>🎨</span>
               </button>
-              <button className="videoCallBtn" onClick={() => setInVideoCall(true)}>
+              <button className="videoCallBtn" onClick={startVideoCall} title="Start Video Call">
                 <MdVideoCall size={28} />
               </button>
               <a href="/"> <MdClose size={24} /> </a>
@@ -223,6 +242,21 @@ const Chat = () => {
                 <p>{joinRequest.user} wants to join this room.</p>
                 <button onClick={handleApprove} className="approveBtn">Approve</button>
                 <button onClick={handleDeny} className="denyBtn">Deny</button>
+              </div>
+            </div>
+          )}
+
+          {/* Incoming Call Modal */}
+          {incomingCall && !inVideoCall && (
+            <div className="joinRequestModal" style={{ top: '180px', animation: 'slideIn 0.3s ease' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                  <MdVideoCall size={24} color="#25D366" style={{ marginRight: '10px' }} />
+                  <h4 style={{ margin: 0 }}>Incoming Call</h4>
+                </div>
+                <p><strong>{incomingCall.from}</strong> started a video call.</p>
+                <button onClick={acceptCall} className="approveBtn">Join</button>
+                <button onClick={declineCall} className="denyBtn">Ignore</button>
               </div>
             </div>
           )}
