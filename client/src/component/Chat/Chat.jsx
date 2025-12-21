@@ -25,6 +25,13 @@ const Chat = () => {
   // Parse query params
   const [name, setName] = useState("");
   const [room, setRoom] = useState("");
+  const [theme, setTheme] = useState("purple"); // Default theme matches CSS
+
+  const toggleTheme = () => {
+    const themes = ["purple", "light", "dark"];
+    const nextTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
+    setTheme(nextTheme);
+  };
 
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
@@ -130,7 +137,7 @@ const Chat = () => {
   };
 
   return (
-    <div className="chatPage">
+    <div className="chatPage" data-theme={theme}>
       <div className="chatContainer">
 
         {/* Sidebar with mobile toggle class */}
@@ -197,10 +204,13 @@ const Chat = () => {
               </div>
             </div>
             <div className="headerActions">
-              <button className="videoCallBtn" onClick={() => setInVideoCall(true)}>
-                <MdVideoCall size={28} color="#54656f" />
+              <button className="videoCallBtn" onClick={toggleTheme} title="Change Theme">
+                <span style={{ fontSize: "20px" }}>🎨</span>
               </button>
-              <a href="/"> <MdClose size={24} color="#54656f" /> </a>
+              <button className="videoCallBtn" onClick={() => setInVideoCall(true)}>
+                <MdVideoCall size={28} />
+              </button>
+              <a href="/"> <MdClose size={24} /> </a>
             </div>
           </div>
 
