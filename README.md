@@ -1,54 +1,86 @@
-Here's the updated `README.md` file with instructions to view the live chat app and change the `ENDPOINT` for local development:
-![Screenshot from 2024-10-19 19-36-12](https://github.com/user-attachments/assets/8dbe8a7f-d2c1-43a2-b1ca-8911b5fb9bb1)
-![Screenshot from 2024-10-19 19-37-06](https://github.com/user-attachments/assets/2d2affef-2b61-44ed-94f9-19cfa248f374)
+# 🎥 VC App: Video & Chat Application
 
----
+A powerful real-time communication platform combining **instant messaging** and **video calling** in a single, modern interface. Built with **React**, **Node.js**, **Socket.IO**, and **WebRTC**.
 
-If you want to run the app locally, make sure to change the `ENDPOINT` to your server's `localhost` address and port.
+![VC App Preview](https://github.com/user-attachments/assets/2d2affef-2b61-44ed-94f9-19cfa248f374)
 
-### Example:
+## ✨ Features
 
-```javascript
-const ENDPOINT = "http://localhost:5000"; // Change to your server's local address
-```
+- **Real-Time Messaging**: Instant chat with socket.io.
+- **Video Calling**: High-quality peer-to-peer video calls using WebRTC Mesh topology.
+- **Room Management**:
+  - Create or join specific rooms.
+  - View list of available active rooms.
+  - **Approval System**: Admin/User inside a room must approve join requests.
+- **Modern UI/UX**:
+  - **Theming**: Toggle between **Purple** (Default), **Light**, and **Dark** modes.
+  - **Responsive**: Fully mobile-optimized with a slide-out sidebar drawer.
+  - **Interactive**: Floating inputs, smooth animations, and clean iconography (React Icons).
+- **Privacy**: Support for private messaging and granular room controls.
 
-## Getting Started with Create React App
+## 🛠 Tech Stack
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- **Frontend**: React.js, CSS3 (Variables & Animations), React Router, React Icons.
+- **Backend**: Node.js, Express.
+- **Real-Time**: Socket.IO (Signaling & Chat).
+- **Video**: WebRTC (RTCPeerConnection).
 
-### Available Scripts
+## 🚀 Getting Started
 
-In the project directory, you can run:
+### Prerequisites
+- Node.js (v14+)
+- npm
 
-#### `npm start`
+### Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1.  **Clone the repository**
+    ```bash
+    git clone https://github.com/vishaltechie21/chatting-app.git
+    cd chatting-app
+    ```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2.  **Install Dependencies**
+    You need to install dependencies for both `client` and `server`.
 
-#### `npm test`
+    *Client:*
+    ```bash
+    cd client
+    npm install
+    ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+    *Server:*
+    ```bash
+    cd ../server
+    npm install
+    ```
 
-#### `npm run build`
+### Running Locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1.  **Start the Server**
+    ```bash
+    cd server
+    npm run dev  # Runs with nodemon on port 4500
+    ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2.  **Start the Client**
+    ```bash
+    cd client
+    npm start    # Runs on port 3000
+    ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3.  **Access the App**
+    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-#### `npm run eject`
+## ⚙️ Configuration
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Server Port**: Defaults to `4500`.
+- **Client Endpoint**: Configured in `client/src/component/Chat/Chat.jsx`.
+  ```javascript
+  const ENDPOINT = "http://localhost:4500/"; // Update if deploying to production
+  ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📱 Mobile Support
+The application includes a responsive design with a hamburger menu for smaller screens, ensuring a seamless experience on mobile devices.
 
----
-
-Let me know if you need further modifications!
+## 🤝 Contributing
+Contributions are welcome! Please fork the repository and submit a pull request.

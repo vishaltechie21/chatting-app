@@ -9,7 +9,8 @@ import VideoRoom from "./VideoRoom";
 
 let socket;
 
-const ENDPOINT = "http://localhost:4500/";
+// const ENDPOINT = "http://localhost:4500/";
+const ENDPOINT = "https://chatting-app-n24z.onrender.com/";
 
 const Chat = () => {
   const [id, setid] = useState("");
