@@ -18,8 +18,9 @@ const server = http.createServer(app);
 
 const io = socketIO(server, {
     cors: {
-        origin: "*",
-        methods: ["GET", "POST"]
+        origin: ["https://chatting-app-blue.vercel.app", "http://localhost:3000"],
+        methods: ["GET", "POST"],
+        credentials: true
     }
 });
 
